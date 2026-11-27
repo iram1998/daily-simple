@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --accent-500: #6366f1;
+  --accent-600: #4f46e5;
+  --accent-400: #818cf8;
+  --accent-soft: rgba(99, 102, 241, 0.12);
+  --accent-ring: rgba(99, 102, 241, 0.35);
+}
+
+html[data-accent="emerald"] {
+  --accent-500: #10b981;
+  --accent-600: #059669;
+  --accent-400: #34d399;
+  --accent-soft: rgba(16, 185, 129, 0.12);
+  --accent-ring: rgba(16, 185, 129, 0.35);
+}
+
+html[data-accent="amber"] {
+  --accent-500: #f59e0b;
+  --accent-600: #d97706;
+  --accent-400: #fbbf24;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-ring: rgba(245, 158, 11, 0.35);
+}
+
+html[data-accent="rose"] {
+  --accent-500: #f43f5e;
+  --accent-600: #e11d48;
+  --accent-400: #fb7185;
+  --accent-soft: rgba(244, 63, 94, 0.12);
+  --accent-ring: rgba(244, 63, 94, 0.35);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-500);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+  }
+
+  input[type="range"] {
+    accent-color: var(--accent-500);
+  }
+}
+
+.accent-bg {
+  background-color: var(--accent-600);
+}
+.accent-bg:hover {
+  background-color: var(--accent-500);
+}
+.accent-text {
+  color: var(--accent-500);
+}
+.dark .accent-text {
+  color: var(--accent-400);
+}
+.accent-soft-bg {
+  background-color: var(--accent-soft);
+}
+.accent-border {
+  border-color: var(--accent-500);
+}
+.accent-hover-border:hover {
+  border-color: var(--accent-500);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.5);
+}
+
+/* Print Styles for Simple Invoice */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #invoice-print-area,
+  #invoice-print-area * {
+    visibility: visible;
+  }
+  #invoice-print-area {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #09090b !important;
+    padding: 24px !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
